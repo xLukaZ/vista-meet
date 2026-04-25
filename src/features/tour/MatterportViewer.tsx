@@ -13,7 +13,10 @@ const SHOWCASE_OVERRIDES = `
   /* Fullscreen button — we removed allowFullScreen from the iframe too */
   .action-button-outer:has(.icon-fullscreen2),
   .action-button-outer:has(.icon-fullscreen),
-  button[class*="fullscreen"] { display: none !important; }
+  button[class*="fullscreen"],
+  button[aria-label="Vollbild anzeigen"],
+  button[aria-label="Enter fullscreen"],
+  button[aria-label="Show fullscreen"] { display: none !important; }
 
   /* Space-search / magnifier button — targeted by aria-label so it works even
      when the icon inside is stripped by &ss=0 */
