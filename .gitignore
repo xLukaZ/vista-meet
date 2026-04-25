@@ -47,9 +47,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Matterport self-hosted SDK bundle — proprietary, obtain separately
-public/sdk-bundle/
-
 # Claude Code internal files
 .claude/
 
