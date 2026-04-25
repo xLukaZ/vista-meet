@@ -8,9 +8,9 @@ interface Props {
   isLocal: boolean;
   isAdmin?: boolean;
   reactions?: Reaction[];
-  // Explicit overrides for local participant (from useLiveKit)
   isMuted?: boolean;
   isCamOff?: boolean;
+  fillHeight?: boolean;
   onBringHere?: () => void;
   onGoTo?: () => void;
   onClick?: () => void;
@@ -33,6 +33,7 @@ function qualityBars(q: ConnectionQuality): number {
 export function ParticipantTile({
   participant, isLocal, isAdmin, reactions = [],
   isMuted: isMutedProp, isCamOff: isCamOffProp,
+  fillHeight = false,
   onBringHere, onGoTo, onClick,
 }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -128,7 +129,7 @@ export function ParticipantTile({
       style={{
         position: 'relative',
         width: '100%',
-        aspectRatio: '16/9',
+        ...(fillHeight ? { height: '100%' } : { aspectRatio: '16/9' }),
         borderRadius: '8px',
         overflow: 'hidden',
         background: `hsl(${hue}, 30%, 18%)`,

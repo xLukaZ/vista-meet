@@ -171,7 +171,7 @@ export function VideoPanel({ room, participants, isAdmin, reactions, onBringHere
           </div>
 
           {/* Featured participant — fills available vertical space */}
-          <div style={{ flex: 1, minHeight: 0 }}>
+          <div style={{ flex: 1, minHeight: 0, overflow: 'hidden', borderRadius: '10px' }}>
             <ParticipantTile
               participant={featured.p}
               isLocal={featured.isLocal}
@@ -179,6 +179,7 @@ export function VideoPanel({ room, participants, isAdmin, reactions, onBringHere
               reactions={reactions}
               onBringHere={!featured.isLocal ? () => onBringHere(featured.p.identity) : undefined}
               onGoTo={!featured.isLocal ? () => onGoTo(featured.p.identity) : undefined}
+              fillHeight
             />
           </div>
 
@@ -190,6 +191,7 @@ export function VideoPanel({ room, participants, isAdmin, reactions, onBringHere
               height: '120px',
               flexShrink: 0,
               overflowX: 'auto',
+              overflowY: 'hidden',
             }}>
               {strip.map(({ p, isLocal }) => (
                 <div
@@ -198,9 +200,11 @@ export function VideoPanel({ room, participants, isAdmin, reactions, onBringHere
                   title="Klicken um groß anzuzeigen"
                   style={{
                     width: '160px',
+                    height: '120px',
                     flexShrink: 0,
                     cursor: 'pointer',
                     borderRadius: '8px',
+                    overflow: 'hidden',
                     outline: '2px solid transparent',
                     transition: 'outline-color 0.15s',
                   }}
@@ -214,6 +218,7 @@ export function VideoPanel({ room, participants, isAdmin, reactions, onBringHere
                     reactions={reactions}
                     onBringHere={!isLocal ? () => onBringHere(p.identity) : undefined}
                     onGoTo={!isLocal ? () => onGoTo(p.identity) : undefined}
+                    fillHeight
                   />
                 </div>
               ))}
