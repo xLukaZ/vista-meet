@@ -62,17 +62,3 @@ export interface ChatMessage {
   text: string;
   timestamp: number;
 }
-
-export interface LaserEvent {
-  userId: string;
-  fromPosition: { x: number; y: number; z: number };
-  toPosition: { x: number; y: number; z: number };
-  color: string;
-}
-
-export interface AvatarConfig {
-  gltfUrl: string;
-  height: number;
-  scale: number;
-  laserOrigin: { x: number; y: number; z: number };
-}
